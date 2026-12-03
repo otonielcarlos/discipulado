@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Serie 2:7 · Libro 2 · Sesión 5 — Saber la voluntad de Dios</title>
+<link rel="icon" type="image/svg+xml" href="../hoja-naranja.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F0E5;--paper-2:#FCF8F0;--ink:#302F2B;--ink-soft:#666155;--ink-faint:#797264;
+    --teal:#A7442B;--teal-bright:#BD4B2F;--teal-wash:#F4E4D6;
+    --line:rgba(167,68,43,.20);--line-soft:rgba(48,47,43,.12);--gold:#A08443;
+    --serif:'Spectral',Georgia,'Times New Roman',serif;--sans:'Libre Franklin',system-ui,-apple-system,sans-serif;
+    --W:1280px;--H:720px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:#292A25;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden}
+
+  .viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .stage{width:var(--W);height:var(--H);position:relative;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+
+  .slide{
+    position:absolute;inset:0;width:var(--W);height:var(--H);background:var(--paper);
+    background-image:
+      radial-gradient(120% 90% at 88% 8%, rgba(239,111,76,.06), transparent 60%),
+      radial-gradient(100% 80% at 6% 100%, rgba(160,132,67,.05), transparent 55%);
+    padding:74px 92px 64px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .5s ease;overflow:hidden;
+  }
+  .slide.is-active{opacity:1;visibility:visible;z-index:2}
+  .slide::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E")}
+
+  .mark{font-family:var(--serif);font-weight:600;letter-spacing:.01em;color:var(--teal)}
+  .topbar{position:absolute;top:40px;left:92px;right:92px;display:flex;align-items:center;justify-content:space-between;z-index:3}
+  .topbar .series{font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint)}
+  .topbar .mark{font-size:22px}
+  .footer{position:absolute;bottom:34px;left:92px;right:92px;display:flex;align-items:center;justify-content:space-between;
+    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);z-index:3}
+
+  .eyebrow{font-size:14px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--teal-bright);display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--teal);display:inline-block}
+  h1.title{font-family:var(--serif);font-weight:500;font-size:52px;line-height:1.06;letter-spacing:-.01em;color:var(--ink);max-width:none;white-space:nowrap}
+  .lead{font-size:23px;line-height:1.5;color:var(--ink-soft);margin-top:18px;max-width:56ch;font-weight:400}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .body.top{justify-content:flex-start;padding-top:6px}
+
+  .list{display:flex;flex-direction:column;gap:18px;margin-top:28px}
+  .item{display:flex;gap:22px;align-items:flex-start}
+  .num{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);font-family:var(--serif);font-weight:600;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .item .it-h{font-size:24px;font-weight:600;color:var(--ink);line-height:1.25}
+  .item .it-s{font-size:19px;color:var(--ink-soft);line-height:1.45;margin-top:4px;max-width:72ch}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 52px;margin-top:28px}
+  .bullets{list-style:none;display:flex;flex-direction:column;gap:15px}
+  .bullets li{position:relative;padding-left:28px;font-size:22px;line-height:1.4;color:var(--ink)}
+  .bullets li span{color:var(--ink-soft);font-size:18px}
+  .bullets li::before{content:"";position:absolute;left:0;top:10px;width:11px;height:11px;background:var(--teal);transform:rotate(45deg)}
+
+  .colcard{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:14px;padding:26px 30px}
+  .colcard h3{font-family:var(--serif);font-weight:600;font-size:25px;color:var(--teal);margin-bottom:14px}
+  .colcard p{font-size:20px;line-height:1.5;color:var(--ink-soft)}
+  .colcard .ref{display:block;margin-top:12px;font-family:var(--serif);font-weight:600;font-size:18px;color:var(--teal)}
+
+  .cover{justify-content:center;align-items:flex-start;padding:0 96px}
+  .cover .kicker{font-size:14px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--teal-bright)}
+  .cover .glyph{font-family:var(--serif);font-weight:600;font-size:150px;line-height:.9;color:var(--teal);letter-spacing:-.02em;margin:8px 0 6px -6px;position:relative}
+  .cover .glyph::after{content:"";display:block;width:120px;height:4px;background:var(--gold);margin-top:26px}
+  .cover h1{font-family:var(--serif);font-weight:500;font-size:60px;line-height:1.04;color:var(--ink);max-width:none;margin-top:30px;letter-spacing:-.015em;white-space:nowrap}
+  .cover .sess{display:flex;align-items:baseline;gap:16px;margin-top:30px}
+  .cover .sess b{font-family:var(--serif);font-weight:600;font-size:30px;color:var(--ink)}
+  .cover .sess span{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint)}
+  .cover .ref{position:absolute;bottom:64px;left:96px;font-style:italic;font-family:var(--serif);font-size:18px;color:var(--ink-soft)}
+  .cover .deco{position:absolute;top:0;right:0;width:300px;height:100%;background:linear-gradient(180deg,rgba(239,111,76,.10),rgba(167,68,43,.04));border-left:1px solid var(--line)}
+  .cover .deco::before{content:"2:7";position:absolute;bottom:48px;right:40px;font-family:var(--serif);font-size:90px;color:rgba(167,68,43,.10);font-weight:600}
+
+  .scripture{align-items:center;justify-content:center;text-align:center;padding:70px 130px}
+  .scripture .quote{font-family:var(--serif);font-weight:400;font-style:italic;font-size:40px;line-height:1.4;color:var(--ink);letter-spacing:-.005em;max-width:28ch}
+  .scripture .quote .em{color:var(--teal);font-style:italic;font-weight:500}
+  .scripture .attr{margin-top:34px;font-size:16px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal-bright);font-weight:600}
+  .scripture .bigmark{position:absolute;top:60px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:46px;color:var(--line);font-weight:600}
+
+  .vtable{margin-top:26px;border-top:1px solid var(--line)}
+  .vrow{display:flex;align-items:center;justify-content:space-between;padding:18px 6px;border-bottom:1px solid var(--line-soft)}
+  .vrow .g{display:flex;align-items:center;gap:18px}
+  .vrow .gn{font-family:var(--serif);font-size:20px;color:var(--teal-bright);font-weight:600;width:26px}
+  .vrow .gt{font-size:25px;color:var(--ink);font-weight:500}
+  .vrow .ref{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--teal);letter-spacing:.01em}
+
+  .callout{margin-top:24px;background:var(--teal);color:#F4F1E8;border-radius:12px;padding:18px 26px;font-size:20px;line-height:1.4;display:flex;align-items:center;gap:16px}
+  .callout b{color:#fff}
+  .callout .tag{flex:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:20px;font-weight:600}
+  .note{margin-top:22px;font-size:19px;color:var(--ink-soft);font-style:italic;font-family:var(--serif);padding-left:18px;border-left:2px solid var(--teal);max-width:80ch}
+
+  /* hand illustration split */
+  .split{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;margin-top:10px}
+  .diagram{display:flex;align-items:center;justify-content:center}
+  .diagram svg{width:100%;max-width:500px;max-height:452px;height:auto}
+  .hlist{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .hrow{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line-soft)}
+  .hrow b{font-family:var(--serif);font-weight:600;font-size:25px;color:var(--ink)}
+  .hrow .n{font-family:var(--serif);color:var(--teal-bright);font-weight:600;font-size:19px;margin-right:12px}
+  .hrow .ref{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--teal);white-space:nowrap}
+
+  /* retention stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px}
+  .stat{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:14px;padding:26px 16px;text-align:center}
+  .stat .pct{font-family:var(--serif);font-weight:600;font-size:54px;color:var(--teal);line-height:1}
+  .stat .lbl{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px;font-weight:600}
+  .stat.hi{background:var(--teal);border-color:var(--teal)}
+  .stat.hi .pct{color:#fff}
+  .stat.hi .lbl{color:rgba(244,241,232,.85)}
+
+  .closing{align-items:center;justify-content:center;text-align:center}
+  .closing .glyph{font-family:var(--serif);font-size:70px;color:var(--teal);font-weight:600;line-height:1}
+  .closing h1{font-family:var(--serif);font-weight:500;font-size:46px;color:var(--ink);margin-top:18px;max-width:none;white-space:nowrap}
+  .closing p{margin-top:18px;font-size:20px;color:var(--ink-soft);font-style:italic;font-family:var(--serif);max-width:44ch}
+  .closing .rule{width:90px;height:3px;background:var(--gold);margin:30px auto 0}
+
+  .slide.is-active .anim{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .slide.is-active .anim:nth-child(1){animation-delay:.05s}
+  .slide.is-active .anim:nth-child(2){animation-delay:.13s}
+  .slide.is-active .anim:nth-child(3){animation-delay:.21s}
+  .slide.is-active .anim:nth-child(4){animation-delay:.29s}
+  .slide.is-active .anim:nth-child(5){animation-delay:.37s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:50;background:rgba(20,26,24,.72);backdrop-filter:blur(8px);padding:8px 10px;border-radius:40px;border:1px solid rgba(255,255,255,.08);opacity:.25;transition:opacity .3s}
+  .controls:hover{opacity:1}
+  .controls button{width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.10);color:#F4F1E8;font-size:17px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .controls button:hover{background:var(--teal-bright)}
+  .controls .count{color:#E7E2D6;font-size:13px;letter-spacing:.12em;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--teal-bright);z-index:60;transition:width .4s ease}
+  .hint{position:fixed;bottom:26px;right:24px;color:rgba(255,255,255,.32);font-size:11px;letter-spacing:.1em;z-index:50}
+
+  @media print{
+    @page{size:13.333in 7.5in;margin:0}
+    html,body{height:auto;overflow:visible;background:#fff}
+    .viewport{position:static;display:block}
+    .stage{width:auto;height:auto;transform:none!important;box-shadow:none}
+    .slide{position:relative;inset:auto;opacity:1!important;visibility:visible!important;page-break-after:always;break-after:page;box-shadow:none}
+    .slide:last-child{page-break-after:auto}
+    .slide .anim{animation:none!important}
+    .controls,.hint,.progress{display:none!important}
+    .slide::after{opacity:.45}
+  }
+
+  /* Libro 2: paleta de la portada y referencias a la página impresa. */
+  :root{--coral:#EF704C}
+  .cover .glyph{color:var(--coral)}
+  .eyebrow::before,.progress{background:var(--coral)}
+  .footer{font-size:12px;letter-spacing:.08em;color:var(--ink-soft)}
+  .footer .page-ref{font-size:15px;font-weight:600;letter-spacing:0;color:var(--teal);white-space:nowrap}
+  .item .it-s{font-size:20px}
+  .cover{padding:0 92px}
+  .cover .deco{width:350px}
+  .cover .deco::before{content:none}
+  .cover .glyph{font-size:130px}
+  .cover h1{font-size:64px}
+  .cover .subtitle{font-family:var(--serif);font-size:35px;font-style:italic;color:var(--ink-soft);margin-top:9px;white-space:nowrap}
+  .cover .sess{margin-top:24px}
+  .cover .ref{bottom:88px;left:92px;font-size:20px;max-width:45ch}
+  .memory-table{border-collapse:collapse;width:100%;margin-top:24px;font-size:22px}
+  .memory-table th{text-align:left;font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--ink-soft);padding:0 12px 12px 0;border-bottom:1px solid var(--line)}
+  .memory-table td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line-soft)}
+  .memory-table td:first-child{font-weight:500}
+  .memory-table td:not(:first-child){font-family:var(--serif);color:var(--teal);font-weight:600;white-space:nowrap}
+  .rhythm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:38px;margin-top:38px}
+  .rhythm .period{border-top:2px solid var(--teal);padding-top:19px}
+  .rhythm b{font-family:var(--serif);font-size:36px;font-weight:500;color:var(--teal)}
+  .rhythm p{font-size:23px;line-height:1.45;margin-top:12px;color:var(--ink-soft)}
+  .prayer{margin-top:22px}
+  .prayer-row{display:grid;grid-template-columns:50px 1fr 250px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+  .prayer-row .letter{font-family:var(--serif);font-size:42px;color:var(--teal);line-height:1}
+  .prayer-row b{font-size:24px;font-weight:600}
+  .prayer-row p{font-size:20px;color:var(--ink-soft);margin-top:3px}
+  .prayer-row .refs{font-family:var(--serif);font-size:20px;color:var(--teal);text-align:right}
+  .closing .quote{font-family:var(--serif);font-size:34px;font-style:italic;line-height:1.4;max-width:35ch;margin-top:22px}
+  .closing .attr{font-size:15px;letter-spacing:.12em;color:var(--teal);margin-top:18px}
+  @media print{.slide{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  .salvation th:first-child{width:25%}
+  .salvation th:nth-child(2){width:17%}
+  .salvation td{padding-top:22px;padding-bottom:22px;vertical-align:top}
+  .salvation td:not(:first-child){white-space:normal}
+  .salvation td:last-child{font-family:var(--sans);font-size:22px;font-weight:400;color:var(--ink-soft);line-height:1.4}
+</style>
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+
+  <section class="slide cover is-active">
+    <div class="deco"></div>
+    <div class="kicker anim">La Serie 2:7 · Libro 2</div>
+    <div class="glyph anim">2:7</div>
+    <h1 class="anim">Saber la voluntad de Dios</h1>
+    <div class="subtitle anim">Cultivando raíces en la familia de Dios</div>
+    <div class="sess anim"><b>Sesión 5</b><span>Discipulado</span></div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · pp. 45–53</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">Bosquejo de esta sesión</div>
+      <h1 class="title anim">Lo que veremos hoy</h1>
+      <div class="grid anim">
+        <ul class="bullets"><li>Oración y repaso de los versículos</li><li>Conversar sobre el cuestionario</li><li>Compartir el tiempo a solas</li></ul>
+        <ul class="bullets"><li>Estudiar cómo discernir la voluntad de Dios</li><li>Revisar la tarea para la sesión 6</li><li>Orar por las personas de nuestra lista</li></ul>
+      </div>
+      <p class="note anim">Oremos para que Dios nos dé sabiduría y disposición para obedecerlo.</p>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · p. 45</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">Repaso de memoria en grupos</div>
+      <h1 class="title anim">La oración</h1>
+      <div class="list anim">
+        <div class="item">
+          <div class="num">1</div>
+          <div>
+            <div class="it-h">Juan 15:7</div>
+            <div class="it-s">Versículo requerido. Jesús nos invita a permanecer en él y a guardar sus palabras al orar.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">2</div>
+          <div>
+            <div class="it-h">Filipenses 4:6–7</div>
+            <div class="it-s">Opcional recomendado. Presenta tus preocupaciones a Dios con gratitud. Su paz guarda el corazón y la mente.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">3</div>
+          <div>
+            <div class="it-h">Registro de tareas</div>
+            <div class="it-s">Pide que firmen las actividades que ya completaste.</div>
+          </div>
+        </div>
+      </div>
+      <p class="note anim">Di el tema y la referencia, cita el versículo y repite la referencia.</p>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · pp. 45–46</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">Guías de memorización · Semanas 1–5</div>
+      <h1 class="title anim">Cuestionario de autoevaluación</h1>
+      <div class="list anim">
+        <div class="item">
+          <div class="num">1</div>
+          <div>
+            <div class="it-h">Lee el contexto</div>
+            <div class="it-s">¿Cómo te ayuda a comprender y recordar el versículo?</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">2</div>
+          <div>
+            <div class="it-h">Aprende con un ritmo constante</div>
+            <div class="it-s">¿Qué ventajas tiene memorizar uno o dos versículos por semana?</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">3</div>
+          <div>
+            <div class="it-h">Repasa con precisión</div>
+            <div class="it-s">¿Qué te ayuda a citar el versículo con precisión? Piensa en las fichas, el repaso en voz alta y la referencia.</div>
+          </div>
+        </div>
+      </div>
+      <p class="note anim">Elige un hábito de memorización que quieras practicar esta semana.</p>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · pp. 46–48</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">Tiempo a solas</div>
+      <h1 class="title anim">Puntos sobresalientes de la lectura</h1>
+      <div class="list anim">
+        <div class="item">
+          <div class="num">1</div>
+          <div>
+            <div class="it-h">Un pasaje</div>
+            <div class="it-s">Comparte algo que anotaste durante tu lectura.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">2</div>
+          <div>
+            <div class="it-h">Una respuesta</div>
+            <div class="it-s">¿Cómo respondiste a Dios en oración?</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">3</div>
+          <div>
+            <div class="it-h">Un paso de obediencia</div>
+            <div class="it-s">¿Qué acción concreta te invita a tomar ese pasaje?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · p. 45</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">Proverbios 3:5–6 · Efesios 5:15–17</div>
+      <h1 class="title anim">Dios nos guía</h1>
+      <div class="list anim">
+        <div class="item">
+          <div class="num">1</div>
+          <div>
+            <div class="it-h">Confiar en el Señor</div>
+            <div class="it-s">Repasa Proverbios 3:5–6. ¿Qué lugar le das a Dios cuando haces tus planes?</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">2</div>
+          <div>
+            <div class="it-h">Buscar su voluntad</div>
+            <div class="it-s">Efesios 5:15–17 nos llama a vivir con sabiduría y a entender lo que el Señor quiere.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">3</div>
+          <div>
+            <div class="it-h">Recibir su guía</div>
+            <div class="it-s">Lee Salmo 32:8 y Romanos 8:14. ¿Qué promete Dios y cómo interviene el Espíritu Santo?</div>
+          </div>
+        </div>
+      </div>
+      <p class="note anim">¿Qué puede aportar otra persona cuando buscas la dirección de Dios?</p>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · pp. 48–49</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">Objetivos bíblicos</div>
+      <h1 class="title anim">Principios que orientan las decisiones</h1>
+      <div class="grid anim">
+        <ul class="bullets"><li>Buscar primero el reino de Dios · Mateo 6:33</li><li>Amar a Dios y al prójimo · Mateo 22:37–39</li><li>Hacer discípulos · Mateo 28:18–20</li></ul>
+        <ul class="bullets"><li>Dar gracias en toda situación · 1 Tesalonicenses 5:18</li><li>Enseñar a otros que puedan enseñar · 2 Timoteo 2:2</li><li>Crecer en la gracia y el conocimiento de Cristo · 2 Pedro 3:18</li></ul>
+      </div>
+      <p class="note anim">¿Cuál de estos objetivos te ayuda a evaluar una decisión que tienes por delante?</p>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · pp. 49–50</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">1 Corintios</div>
+      <h1 class="title anim">Preguntas para evaluar una opción</h1>
+      <div class="list anim">
+        <div class="item">
+          <div class="num">1</div>
+          <div>
+            <div class="it-h">6:12</div>
+            <div class="it-s">¿Me conviene? ¿Podría llegar a dominarme?</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">2</div>
+          <div>
+            <div class="it-h">6:19–20</div>
+            <div class="it-s">¿Honra a Dios lo que hago con mi cuerpo?</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">3</div>
+          <div>
+            <div class="it-h">8:9</div>
+            <div class="it-s">¿Puede el uso de mi libertad hacer tropezar a alguien?</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">4</div>
+          <div>
+            <div class="it-h">10:31</div>
+            <div class="it-s">¿Puedo hacerlo para la gloria de Dios?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · p. 50</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">La obediencia a Dios</div>
+      <h1 class="title anim">Obedecer mientras buscamos dirección</h1>
+      <div class="list anim">
+        <div class="item">
+          <div class="num">1</div>
+          <div>
+            <div class="it-h">Pide sabiduría</div>
+            <div class="it-s">Ora para que Dios te muestre por dónde ir. Salmo 143:8 y Santiago 1:5.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">2</div>
+          <div>
+            <div class="it-h">Pon en práctica lo que ya sabes</div>
+            <div class="it-s">Entrégate a Dios y deja que renueve tu manera de pensar. Romanos 12:1–2.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">3</div>
+          <div>
+            <div class="it-h">Espera con paciencia</div>
+            <div class="it-s">Confía en el Señor mientras buscas su dirección. Salmo 27:14 e Isaías 30:18.</div>
+          </div>
+        </div>
+      </div>
+      <p class="note anim">¿Qué paso de obediencia ya tienes claro y puedes dar hoy?</p>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · p. 50</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">Consejo y discernimiento</div>
+      <h1 class="title anim">Apertura a la guía de Dios</h1>
+      <div class="list anim">
+        <div class="item">
+          <div class="num">1</div>
+          <div>
+            <div class="it-h">Mantén abierta la decisión</div>
+            <div class="it-s">Pon tus opciones delante de Dios y disponte a seguir su guía.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">2</div>
+          <div>
+            <div class="it-h">Busca consejo</div>
+            <div class="it-s">Proverbios 15:22 y Salmo 1:1. ¿Quién puede ayudarte a ver opciones y qué criterio usarás para evaluar su consejo?</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">3</div>
+          <div>
+            <div class="it-h">Examina tus razones</div>
+            <div class="it-s">Considera lo que piensas, la paz que sientes y las circunstancias a la luz de la Palabra.</div>
+          </div>
+        </div>
+      </div>
+      <p class="note anim">¿Qué podría pasar si decides guiándote por un solo factor?</p>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · p. 51</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">Principios en práctica</div>
+      <h1 class="title anim">Seis factores para discernir</h1>
+      <div class="grid anim">
+        <ul class="bullets"><li>Objetivos · ¿Qué prioridades bíblicas orientan esta decisión?</li><li>Obediencia · ¿Estoy haciendo lo que Dios ya me mostró?</li><li>Apertura · ¿Estoy dispuesto a cambiar mis planes?</li></ul>
+        <ul class="bullets"><li>Consejo · ¿A quién puedo escuchar?</li><li>Paz · ¿Qué me da paz o me inquieta?</li><li>Circunstancias · ¿Qué oportunidades o límites debo considerar?</li></ul>
+      </div>
+      <p class="note anim">Elige una decisión concreta y examínala con estas seis preguntas.</p>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · pp. 51–52</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">Ejemplos para conversar</div>
+      <h1 class="title anim">Tres decisiones en la Biblia</h1>
+      <div class="list anim">
+        <div class="item">
+          <div class="num">1</div>
+          <div>
+            <div class="it-h">Gedeón · Jueces 6:36–38</div>
+            <div class="it-s">¿Qué pidió antes de actuar?</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">2</div>
+          <div>
+            <div class="it-h">Moisés · Hebreos 11:25–26</div>
+            <div class="it-s">¿Qué valoró más al tomar su decisión?</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">3</div>
+          <div>
+            <div class="it-h">Demas · 2 Timoteo 4:10</div>
+            <div class="it-s">¿Qué lo llevó a dejar a Pablo?</div>
+          </div>
+        </div>
+      </div>
+      <p class="note anim">¿Qué influyó más en cada decisión? ¿Qué está influyendo en la tuya?</p>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · p. 52</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="body">
+      <div class="eyebrow anim">Antes de la próxima reunión</div>
+      <h1 class="title anim">Tarea para la sesión 6</h1>
+      <div class="list anim">
+        <div class="item">
+          <div class="num">1</div>
+          <div>
+            <div class="it-h">Memorización</div>
+            <div class="it-s">Completa la guía de la semana 6 (pp. 55–56). Aprende Hebreos 10:24–25. 1 Juan 1:3 es opcional recomendado.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">2</div>
+          <div>
+            <div class="it-h">Tiempo a solas</div>
+            <div class="it-s">Sigue leyendo, marcando, respondiendo a Dios en oración y anotando puntos sobresalientes. Usa una hoja de oración.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">3</div>
+          <div>
+            <div class="it-h">Estudio bíblico</div>
+            <div class="it-s">Completa «Caminar como un siervo» (pp. 57–60).</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="num">4</div>
+          <div>
+            <div class="it-h">Registro de tareas</div>
+            <div class="it-s">Pide las firmas de las actividades que hayas completado.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · pp. 52–53</span>
+    </div>
+  </section>
+
+  <section class="slide closing">
+    <div class="topbar">
+      <span class="series">La Serie 2:7 · Libro 2 · Sesión 5</span>
+      <span class="mark">2:7</span>
+    </div>
+    <div class="glyph anim">2:7</div>
+    <h1 class="anim">Oremos juntos</h1>
+    <div class="quote anim">Señor, danos sabiduría para seguirte en las decisiones de cada día.</div>
+    <p class="anim">Oremos por nombre por las personas de nuestra lista de evangelización.</p>
+    <div class="rule anim"></div>
+    <div class="footer">
+      <span>Cultivando raíces en la familia de Dios</span>
+      <span class="page-ref">Libro · p. 45</span>
+    </div>
+  </section>
+</div></div>
+
+<div class="progress" id="progress"></div>
+<div class="controls">
+  <button id="prev" aria-label="Anterior">‹</button>
+  <span class="count" id="count">1 / 14</span>
+  <button id="next" aria-label="Siguiente">›</button>
+</div>
+<div class="hint">← → para navegar</div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage');
+  const count=document.getElementById('count');
+  const progress=document.getElementById('progress');
+  let i=slides.findIndex(s=>s.classList.contains('is-active'));
+  if(i<0)i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('is-active',k===i));
+    count.textContent=(i+1)+' / '+slides.length;
+    progress.style.width=((i+1)/slides.length*100)+'%';
+  }
+  function scale(){
+    const pad=48;
+    const s=Math.min((innerWidth-pad)/1280,(innerHeight-pad)/720);
+    stage.style.transform='scale('+s+')';
+  }
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('prev').onclick=()=>show(i-1);
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){show(i+1);e.preventDefault();}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){show(i-1);e.preventDefault();}
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+  });
+  addEventListener('resize',scale);
+  scale();show(i);
+</script>
+</body>
+</html>
